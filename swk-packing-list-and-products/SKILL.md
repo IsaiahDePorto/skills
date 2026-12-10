@@ -1,11 +1,16 @@
 ---
 name: swk-packing-list-and-products
-description: Definitive specification for reading, extracting, validating, normalizing, and interpreting Stonewall Kitchen (SWK) Family of Brands retail packing lists (original warehouse PDFs, Past JSON archives, and Kittery-generated PDFs), SWK product/order taxonomies, and SWK product image URLs & catalog APIs. Covers multi-page carton stitching, active vs. passive fields, SKU/RPRO grammars, brand and form/size/scent encodings, case-pack rules, quality tiers (FQ, IMP, SND, SSL), automated 4-stream PO decoding, SO/LP structure, historical JSON cleaning rules, SFCC DIS v2 image URL construction, SKU-to-image normalization/fallback waterfalls, Shopify JSON catalog lookups, and embedded EXIF/IPTC/XMP asset metadata for Kittery Store (000004 / KIT).
+description: Definitive specification for reading, extracting, validating, normalizing, and interpreting Stonewall Kitchen (SWK) Family of Brands retail packing lists (original warehouse PDFs, Past JSON archives, and Kittery-generated PDFs), SWK product/order taxonomies, physical shelf/pallet logistics (Uline H-1751-72, 16/17-box GMA pallet patterns, jar mold taxonomy), ERP codes (ISC, SL, ILC, vendors), and SWK product image URLs & catalog APIs. Covers multi-page carton stitching, active vs. passive fields, SKU/RPRO grammars, brand and form/size/scent encodings, case-pack rules, quality tiers (FQ, IMP, SND, SSL), automated 4-stream PO decoding, SO/LP structure, historical JSON cleaning rules, SFCC DIS v2 image URL construction, SKU-to-image normalization/fallback waterfalls, Shopify JSON catalog lookups, and embedded EXIF/IPTC/XMP asset metadata for Kittery Store (000004 / KIT).
 metadata:
   author: kittery-resources
   version: "2.1"
   store_code: "000004"
   store_abbrev: "KIT"
+file_names:
+    - references/document-and-json-specs.md
+    - references/image-urls-and-catalog-apis.md
+    - references/shelf-and-pallet-logistics.md
+    - references/sku-po-and-product-taxonomy.md
 ---
 
 # SWK Packing Lists & Products Guide
@@ -55,9 +60,12 @@ Apply across **every** extraction, validation, or analysis task:
 9. **Misrouted York (`YOR*`) Cartons:**
    - Cartons with `YOR*` POs belong to York Flagship (`R201 YORK`) and occasionally land in Kittery's PDFs. Flag or quarantine them in Kittery analytics.
 10. **Pallets Cannot Be Inferred from Packing Lists Alone:**
-    - `LP` numbers identify individual shipping containers/pick units (cartons, full pallets, half-pallets, shipper lots), not which cartons were stacked on a shared delivery pallet.
+    - `LP` numbers identify individual shipping containers/pick units (cartons, full pallets, half-pallets, shipper lots), not which mixed cartons were stacked on a shared delivery pallet. **However**, full-pallet/single-SKU `LP` quantities empirically follow standardized GMA `48"×40"` `Ti × Hi` layer counts (see [references/shelf-and-pallet-logistics.md](references/shelf-and-pallet-logistics.md)).
 11. **Image Assets Key on Normalized `ITEM NO.`, Never `RPRO No`:**
     - Public SFCC/Shopify image filenames derive from normalized retail `ITEM NO.` values (stripping `IMP`/`SND`, channel suffixes like `AZ1`, or VC seconds digit `9`). `RPRO No` is strictly an internal Retail Pro POS ID and returns `404` on web image endpoints. Third-party store-only buys (`610xxx`–`611xxx` games, tools, Tovolo utensils, ornaments) and store supplies (`PK*`/`SGM*`) have **no** public `stonewallkitchen.com` image URLs.
+12. **Physical Shelf & Pallet Logistics Follow Uline `H-1751-72` & GMA `48"×40"` Geometry:**
+    - Kittery's black retail racks are **Uline `H-1751-72`** (`60" W × 24" D × 72" H`, `650 lb/shelf` cap, `4,800 lb` starter unit cap, never put loaded glass racks on casters due to the `1,000 lb` caster limit), outfitted with 6 shelves (`+2` `H-3188BL` shelves) and clear liners.
+    - Double-stacked (`×2`, container height `≤ ~5.7"`) shelves average **`~0.64` shelves per open pallet layer**; single-stacked (`×1`, height `≥ ~6.3"`) average **`~1.20–1.30` shelves per open pallet layer**.
 
 ---
 
@@ -80,6 +88,10 @@ Apply across **every** extraction, validation, or analysis task:
 | **Imperfect (`IMP`)** | `IMP` + base SKU (`IMP100405`, `IMP4160008`, `IMP4FF0000` generic VC buckets) | `Imp`, `VC IMP`/`Imp`, or `Imperfect` | `KITIMP*`, `KITCANDLESK2*`, Auto `OFFPRICE` |
 | **Second Quality (`SND`)** | `SND` + base SKU, or `4926xxxx` (8-digit VC Lg Dome seconds) | `Snd`, `MDW Snd`, `VC SND` *(omitted on `SND1915xx`/`SND5411xx` Holiday Bouquet sets)* | `KITSND*`, `*SK2*`, `KITPAL*`, Auto `OFFPRICE` |
 | **Short Shelf Life (`SSL`)** | Standard FQ base SKU (no prefix) | *(none)* | `KITSSL*`, `KITSSLPAL*`, `KITSSLSHIP*`, `KITPALLSSL*` |
+
+- **`IMP*`** = In-house York/Wells production defects (`1013`, `1004`, `1113`, `4160`/`4170`).
+- **`SND*`** = Co-packer, overseas, packaging, or seasonal seconds (`3001` TF, `801`/`802`/`838` MDW, `5625`/`6501` SWH, `3760`/`3761` UA, `1915`/`5411` Gifts, `1012` Reserve/Farmhouse).
+- **`KITSSL*`** = Short-shelf-life clearance driven by ERP `SL` (`360–540d`: `5511` pancakes `480d`, `1411`/`1311`/`2518` sauces `540d`, `5530`/`5531` crackers `360d`).
 
 ### 3.3. High-Level SKU Map
 - **`10xxxx`–`38xxxx`:** SWK Core Pantry (`10`–`26`), Tillen Farms (`30`), Napa Valley (`31`), Montebello (`32`/`34`/`35`), Urban Accents (`37`), Vermont Coffee (`38`). **Digits 3–4 encode jar size or sub-line** (e.g., `1004`=4oz, `1311`/`1411`=11 fl oz, `1724`=24 fl oz, `3719`=UA gifts, `3755`=UA shippers).
@@ -132,4 +144,5 @@ Apply across **every** extraction, validation, or analysis task:
 
 - [references/document-and-json-specs.md](references/document-and-json-specs.md) — Exact layouts for Original PDFs, `Past JSON` schema & historical cleaning catalog, Generated PDFs (`kittery_pdf_builder.py` v2.1), Notes/CSV rules, and delivery/lead-time calendars.
 - [references/sku-po-and-product-taxonomy.md](references/sku-po-and-product-taxonomy.md) — Full store table, complete numeric/alpha SKU prefix & case-pack tables, all 37 MDW forms, Village Candle & Stonewall Home maps, supply SKUs, 4-stream auto-PO & named PO decoder, SO/LP partitioning, and description conventions.
+- [references/shelf-and-pallet-logistics.md](references/shelf-and-pallet-logistics.md) — Uline `H-1751-72` rack specs, GMA `48"×40"` `16`-box vs. `17`-box cross-stacking rules, shelf-to-pallet conversion laws, jar-mold density effects, 23-mold (`M01–M23` + `M11b`) reference table, and empirical warehouse full-pallet `Ti×Hi` benchmarks.
 - [references/image-urls-and-catalog-apis.md](references/image-urls-and-catalog-apis.md) — Complete SFCC DIS v2 URL anatomy & query parameters, raw static master bypass, `/images/` vs. `/images/MDW/` split, gallery/edition/Village Candle naming conventions, SKU-to-image resolution matrix (including third-party `61xxxx` store-only exclusions), Shopify JSON catalog APIs, and embedded EXIF/IPTC/XMP studio metadata.
