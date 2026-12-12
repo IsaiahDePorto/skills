@@ -1,9 +1,9 @@
 ---
 name: swk-packing-list-and-products
-description: Definitive specification for reading, extracting, validating, normalizing, and interpreting Stonewall Kitchen (SWK) Family of Brands retail packing lists (original warehouse PDFs, Past JSON archives, and Kittery-generated PDFs), SWK product/order taxonomies, physical shelf/pallet logistics (Uline H-1751-72, 16/17-box GMA pallet patterns, jar mold taxonomy), ERP codes (ISC, SL, ILC, vendors), and SWK product image URLs & catalog APIs. Covers multi-page carton stitching, active vs. passive fields, SKU/RPRO grammars, brand and form/size/scent encodings, case-pack rules, quality tiers (FQ, IMP, SND, SSL), automated 4-stream PO decoding, SO/LP structure, historical JSON cleaning rules, SFCC DIS v2 image URL construction, SKU-to-image normalization/fallback waterfalls, Shopify JSON catalog lookups, and embedded EXIF/IPTC/XMP asset metadata for Kittery Store (000004 / KIT).
+description: Definitive specification for reading, extracting, validating, normalizing, and interpreting Stonewall Kitchen (SWK) Family of Brands retail packing lists (original warehouse PDFs, Past JSON archives, and Kittery-generated PDFs), SWK product/order taxonomies, physical shelf/pallet logistics (Uline H-1751-72, 16/17-box GMA pallet patterns, jar mold taxonomy), ERP codes (ISC, SL, ILC, vendors), store floor merchandising (seasonal stories, wall zoning, register cheat sheet, Redline/Blackline barcode marking, floor pallet signage), and SWK product image URLs & catalog APIs. Covers multi-page carton stitching, active vs. passive fields, SKU/RPRO grammars, brand and form/size/scent encodings, case-pack rules, quality tiers (FQ, IMP, SND, SSL), automated 4-stream PO decoding, SO/LP structure, historical JSON cleaning rules, SFCC DIS v2 image URL construction, SKU-to-image normalization/fallback waterfalls, Shopify JSON catalog lookups, and embedded EXIF/IPTC/XMP asset metadata for Kittery Store (000004 / KIT).
 metadata:
   author: kittery-resources
-  version: "2.1"
+  version: "2.2"
   store_code: "000004"
   store_abbrev: "KIT"
 file_names:
@@ -11,6 +11,7 @@ file_names:
     - references/image-urls-and-catalog-apis.md
     - references/shelf-and-pallet-logistics.md
     - references/sku-po-and-product-taxonomy.md
+    - references/store-floor-merchandising-and-pos.md
 ---
 
 # SWK Packing Lists & Products Guide
@@ -89,9 +90,10 @@ Apply across **every** extraction, validation, or analysis task:
 | **Second Quality (`SND`)** | `SND` + base SKU, or `4926xxxx` (8-digit VC Lg Dome seconds) | `Snd`, `MDW Snd`, `VC SND` *(omitted on `SND1915xx`/`SND5411xx` Holiday Bouquet sets)* | `KITSND*`, `*SK2*`, `KITPAL*`, Auto `OFFPRICE` |
 | **Short Shelf Life (`SSL`)** | Standard FQ base SKU (no prefix) | *(none)* | `KITSSL*`, `KITSSLPAL*`, `KITSSLSHIP*`, `KITPALLSSL*` |
 
-- **`IMP*`** = In-house York/Wells production defects (`1013`, `1004`, `1113`, `4160`/`4170`).
-- **`SND*`** = Co-packer, overseas, packaging, or seasonal seconds (`3001` TF, `801`/`802`/`838` MDW, `5625`/`6501` SWH, `3760`/`3761` UA, `1915`/`5411` Gifts, `1012` Reserve/Farmhouse).
-- **`KITSSL*`** = Short-shelf-life clearance driven by ERP `SL` (`360–540d`: `5511` pancakes `480d`, `1411`/`1311`/`2518` sauces `540d`, `5530`/`5531` crackers `360d`).
+- **`IMP*`** = In-house York/Wells production defects (`1013`, `1004`, `1113`, `4160`/`4170`); virtually always **SWK food** (`~85–90%` label defects such as askew or covering the etched SWK jar logo; next most common is `"softer than standard"`, plus rare missing ingredients/discoloration).
+- **`SND*`** = Co-packer, overseas, packaging, or seasonal seconds (`3001` TF, `801`/`802`/`838` MDW, `5625`/`6501` SWH, `3760`/`3761` UA, `1915`/`5411` Gifts, `1012` Reserve/Farmhouse); can be any food or home-keeping item (non-MDW hard goods are virtually never `IMP`/`SND`).
+- **`KITSSL*`** = Short-shelf-life clearance driven by ERP `SL` (`360–540d`: `5511` pancakes `480d`, `1411`/`1311`/`2518` sauces `540d`, `5530`/`5531` crackers `360d`; store flags stock within `~3–4` months of expiration).
+- **POS Barcode Marking (`Redline` vs. `Blackline`):** **`Redline`** (red marker across barcode) marks `SSL` items without a fitting sale SKU so cashiers check the single-page **Cheat Sheet** under each register (keyed by `RPRO`); regular-date units of the same SKU have no mark. **`Blackline`** (black marker across barcode) disables the original barcode on `IMP`/`SND` items so cashiers scan the applied **printed Retail Pro tag** (`RPRO` + price). See [references/store-floor-merchandising-and-pos.md](references/store-floor-merchandising-and-pos.md).
 
 ### 3.3. High-Level SKU Map
 - **`10xxxx`–`38xxxx`:** SWK Core Pantry (`10`–`26`), Tillen Farms (`30`), Napa Valley (`31`), Montebello (`32`/`34`/`35`), Urban Accents (`37`), Vermont Coffee (`38`). **Digits 3–4 encode jar size or sub-line** (e.g., `1004`=4oz, `1311`/`1411`=11 fl oz, `1724`=24 fl oz, `3719`=UA gifts, `3755`=UA shippers).
@@ -146,3 +148,4 @@ Apply across **every** extraction, validation, or analysis task:
 - [references/sku-po-and-product-taxonomy.md](references/sku-po-and-product-taxonomy.md) — Full store table, complete numeric/alpha SKU prefix & case-pack tables, all 37 MDW forms, Village Candle & Stonewall Home maps, supply SKUs, 4-stream auto-PO & named PO decoder, SO/LP partitioning, and description conventions.
 - [references/shelf-and-pallet-logistics.md](references/shelf-and-pallet-logistics.md) — Uline `H-1751-72` rack specs, GMA `48"×40"` `16`-box vs. `17`-box cross-stacking rules, shelf-to-pallet conversion laws, jar-mold density effects, 23-mold (`M01–M23` + `M11b`) reference table, and empirical warehouse full-pallet `Ti×Hi` benchmarks.
 - [references/image-urls-and-catalog-apis.md](references/image-urls-and-catalog-apis.md) — Complete SFCC DIS v2 URL anatomy & query parameters, raw static master bypass, `/images/` vs. `/images/MDW/` split, gallery/edition/Village Candle naming conventions, SKU-to-image resolution matrix (including third-party `61xxxx` store-only exclusions), Shopify JSON catalog APIs, and embedded EXIF/IPTC/XMP studio metadata.
+- [references/store-floor-merchandising-and-pos.md](references/store-floor-merchandising-and-pos.md) — Kittery outlet role, Full Price `(FP)` vs. Sale `(S)` wall/story zoning, seasonal story lists (`SWK Item #`, `Item`, `Retail Pro`, `Retail`), single-page register Cheat Sheet & unbarcoded-item scan strip, `Redline` vs. `Blackline` barcode marking, and mandatory floor pallet `SALE` signage format.

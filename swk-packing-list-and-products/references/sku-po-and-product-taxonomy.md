@@ -182,6 +182,10 @@ Extracted from SWK ERP workbooks (`2026 Holiday.xlsx` and feeder scripts):
 | Tillen Farms Pickled Veg | `730–1,440d` | `SND*` (`3001`) & `KITSSL*` (`3002`) |
 
 - **Why `IMP*` ≠ `SND*`:** `IMP*` concentrates in **in-house York/Wells production lines** (`1013`, `1004`, `1113`, `2518`, `4160`/`4170`); `SND*` concentrates in **co-packer, overseas, packaging, or seasonal seconds** (`3001` TF, `801`/`802`/`838` MDW, `5625`/`6501` SWH, `3760`/`3761` UA, `1915`/`5411` Gifts, `1012` Reserve/Farmhouse).
+- **Store-Level Defect & Eligibility Patterns:**
+  - **Imperfects (`IMP*`):** Virtually always **SWK food** (plus `VC` candles in `IMP4xxxx`). **~85–90%** of food imperfects are **label defects** (askew label, or label covering the etched Stonewall Kitchen logo on the jar); **"softer than standard"** is the next most common cause; rarer causes include missing ingredients or discoloration.
+  - **Seconds (`SND*`):** Can be any **food or home-keeping item** (e.g., soaps, TF pickled veg, MDW, SWH, gift sets).
+  - **Hard Goods (non-MDW):** Virtually **never** `IMP` or `SND` (e.g., fish flashlights, cutting boards, plates). When discounted, they simply go on sale and are retagged with the new price. Most scan normally and only need register/container tags if unbarcoded or not in a priced container.
 
 ### 6.3. Key Manufacturing Co-Packers & Third-Party Vendors (`ZVN`)
 | Vendor (`ZVN`) | Brand / Line | Notes |

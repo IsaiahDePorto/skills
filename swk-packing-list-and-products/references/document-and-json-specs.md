@@ -110,7 +110,7 @@ Built by `kittery_pdf_builder.py` (v2.1) on US Letter (`8.5" × 11"`, `0.25"` ma
   - Zebra shading + darker horizontal rule every `5` rows (`CHUNK_SIZE = 5`).
 - **Companion CSVs & `Notes` Rules:**
   - `Lists; if A then B - Sheet1.csv` uses a **4-column schema** (`Key, Note, DateRange, DateAdded`), where `Key` is `ITEM NO.` or `RPRO`:
-    - **Col B (`Note`):** **`(FP)`** *(green)* = Full Price story; **`(S)`** *(red)* = Sale story; **`Discontinued`** *(uncolored in v2.1)*; **`(Probably blackline)` / `BLACKLINE/TAG`** *(bold)*; `Redline`; `On Cheat Sheet on 7-17-26`. *(Note: `.0B` suffixes in this CSV are Excel float-formatting artifacts; warehouse slips use `B`.)*
+    - **Col B (`Note`):** **`(FP)`** *(green)* = Full Price story; **`(S)`** *(red)* = Sale story; **`Discontinued`** *(uncolored in v2.1)*; **`(Probably blackline)` / `BLACKLINE/TAG`** *(bold)*; `Redline`; `On Cheat Sheet on 7-17-26`. *(See [store-floor-merchandising-and-pos.md](store-floor-merchandising-and-pos.md) for story zoning, `Redline`/`Blackline` marking, and cheat sheet workflows; `.0B` suffixes in this CSV are Excel float-formatting artifacts; warehouse slips use `B`.)*
     - **Col C (`DateRange`):** Optional `M/D/YY-M/D/YY` window; `load_local_notes_map()` only activates the note when `start <= today <= end`.
     - **Col D (`DateAdded`):** ISO date (`YYYY-MM-DD`) written by `update_if_then_b_from_feeder.py`, which translates `DX`/`STZ`/`D1` → `Discontinued` and prunes older/undated entries per item.
   - `Kittery SWK Master List.csv` (`RPRO NO.`, `Item NO.`, `Item Description`, `Date Added`) tracks seen SKUs and logs arrivals to `New Items.txt`.

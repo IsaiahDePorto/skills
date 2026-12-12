@@ -68,3 +68,5 @@ Empirically verified physical dimensions, jar-mold mappings, shelf capacities, a
 - `SND5625011` / `SND5625167` (SWH Dish Soap, `12/cs` in SND): **`63` cases (`756` u)** each (`126` combined on `KITPAL2090426`)
 - `543113` / `543114` (Sam's Club Jam Trees, `8/cs`): **`48` cases (`384` u)**
 - `553927` (Yellow Tortilla Chips, `12/cs`): **`30` cases (`360` u)**
+
+> **Floor Pallet Rule:** Pallets placed on the sales floor **always** hold sale items (IMP, SND, SSL, or overstock) and must display the upper-management `SALE` sign format — see [store-floor-merchandising-and-pos.md](store-floor-merchandising-and-pos.md#4-floor-pallets--mandatory-pallet-signage).
