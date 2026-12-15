@@ -1,0 +1,44 @@
+name: Release SWK Skill
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'swk-packing-list-and-products/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package SWK skill
+        run: |
+          rm -f swk-packing-list-and-products.zip
+          zip -r swk-packing-list-and-products.zip swk-packing-list-and-products
+
+      - name: Update rolling release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -f latest
+          git push -f origin latest
+
+          NOTES="Rolling release of \`swk-packing-list-and-products\` (commit ${GITHUB_SHA::7})."
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest swk-packing-list-and-products.zip --clobber
+            gh release edit latest --title "SWK Skill (Latest)" --notes "$NOTES" --latest
+          else
+            gh release create latest swk-packing-list-and-products.zip \
+              --title "SWK Skill (Latest)" \
+              --notes "$NOTES" \
+              --latest
+          fi
