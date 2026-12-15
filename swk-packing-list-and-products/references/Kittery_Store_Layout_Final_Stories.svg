@@ -1,0 +1,411 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 960" width="100%" height="100%">
+  <defs>
+    <style>
+      .title { font-family: 'DejaVu Sans', 'Liberation Sans', Arial, Helvetica, sans-serif; font-size: 24px; font-weight: bold; text-anchor: middle; fill: #111; }
+      .subtitle { font-family: 'DejaVu Sans', 'Liberation Sans', Arial, Helvetica, sans-serif; font-size: 13px; font-weight: 500; text-anchor: middle; fill: #444; }
+      .wall { fill: none; stroke: #000; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+      .fixture { fill: #fcfcfc; stroke: #111; stroke-width: 1.2; }
+      .wood-shelf { fill: #ede6dc; stroke: #4a3728; stroke-width: 1.1; }
+      .cube { fill: #f7f7f7; stroke: #111; stroke-width: 1.1; }
+      .pallet-box { fill: #e6e6e6; stroke: #333; stroke-width: 1; }
+      .pallet-slat { stroke: #888; stroke-width: 0.7; fill: none; }
+      .pallet-stringer { stroke: #666; stroke-width: 0.8; stroke-dasharray: 2 1.5; fill: none; }
+      .shelf-rack { fill: #f0f0f0; stroke: #222; stroke-width: 1; }
+      .shelf-grid { stroke: #555; stroke-width: 0.5; stroke-dasharray: 2 1; }
+      .column { fill: #000; stroke: #000; stroke-width: 1.5; }
+      .label { font-family: 'DejaVu Sans', 'Liberation Sans', Arial, Helvetica, sans-serif; font-size: 9px; fill: #111; text-anchor: middle; font-weight: bold; }
+      .label-regular { font-family: 'DejaVu Sans', 'Liberation Sans', Arial, Helvetica, sans-serif; font-size: 8px; fill: #222; text-anchor: middle; font-weight: normal; }
+      .label-sm { font-family: 'DejaVu Sans', 'Liberation Sans', Arial, Helvetica, sans-serif; font-size: 8px; fill: #111; text-anchor: middle; font-weight: bold; }
+      .label-xs { font-family: 'DejaVu Sans', 'Liberation Sans', Arial, Helvetica, sans-serif; font-size: 7.5px; fill: #222; text-anchor: middle; }
+      .door-label { font-family: 'DejaVu Sans', 'Liberation Sans', Arial, Helvetica, sans-serif; font-size: 8px; fill: #111; text-anchor: middle; font-weight: 500; }
+      /* Measurements intentionally muted in neutral grey so they stay readable for LLMs without distracting human viewers */
+      .dim-line { stroke: #c2c2c2; stroke-width: 0.75; marker-start: url(#arrow-start); marker-end: url(#arrow-end); }
+      .dim-line-ext { stroke: #d6d6d6; stroke-width: 0.6; stroke-dasharray: 3 2; }
+      .dim-text { font-family: 'DejaVu Sans', 'Liberation Sans', Arial, Helvetica, sans-serif; font-size: 9.5px; fill: #9e9e9e; text-anchor: middle; font-weight: 500; }
+      .dim-text-sm { font-family: 'DejaVu Sans', 'Liberation Sans', Arial, Helvetica, sans-serif; font-size: 8px; fill: #a6a6a6; text-anchor: middle; font-weight: 400; }
+      /* Story Labels: First Quality (slate-blue) and Sale (burgundy) */
+      .story-label { font-family: 'DejaVu Sans', 'Liberation Sans', Arial, Helvetica, sans-serif; font-size: 7.5px; fill: #1b4965; text-anchor: middle; font-weight: 600; }
+      .story-label-end { font-family: 'DejaVu Sans', 'Liberation Sans', Arial, Helvetica, sans-serif; font-size: 7.5px; fill: #1b4965; text-anchor: end; font-weight: 600; }
+      .story-sale { font-family: 'DejaVu Sans', 'Liberation Sans', Arial, Helvetica, sans-serif; font-size: 7.5px; fill: #8b2635; text-anchor: middle; font-weight: 600; }
+      .story-sale-end { font-family: 'DejaVu Sans', 'Liberation Sans', Arial, Helvetica, sans-serif; font-size: 7.5px; fill: #8b2635; text-anchor: end; font-weight: 600; }
+      .legend-text { font-family: 'DejaVu Sans', 'Liberation Sans', Arial, Helvetica, sans-serif; font-size: 9px; fill: #555; }
+      .door-swing { fill: none; stroke: #444; stroke-width: 0.8; stroke-dasharray: 2 2; }
+      .door-panel { stroke: #000; stroke-width: 1.5; fill: none; }
+    </style>
+    <marker id="arrow-start" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#c2c2c2" />
+    </marker>
+    <marker id="arrow-end" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2c2c2" />
+    </marker>
+
+    <!-- True-scale GMA 40" x 48" Pallet at 10 px = 1 ft (3.333 ft x 4.0 ft -> 33.33 px x 40 px) -->
+    <g id="pallet-unit">
+      <rect x="0" y="0" width="33.33" height="40" class="pallet-box" />
+      <line x1="0" y1="6" x2="33.33" y2="6" class="pallet-slat" />
+      <line x1="0" y1="12" x2="33.33" y2="12" class="pallet-slat" />
+      <line x1="0" y1="18" x2="33.33" y2="18" class="pallet-slat" />
+      <line x1="0" y1="22" x2="33.33" y2="22" class="pallet-slat" />
+      <line x1="0" y1="28" x2="33.33" y2="28" class="pallet-slat" />
+      <line x1="0" y1="34" x2="33.33" y2="34" class="pallet-slat" />
+      <line x1="4" y1="0" x2="4" y2="40" class="pallet-stringer" />
+      <line x1="16.67" y1="0" x2="16.67" y2="40" class="pallet-stringer" />
+      <line x1="29.33" y1="0" x2="29.33" y2="40" class="pallet-stringer" />
+    </g>
+
+    <!-- 3-Cube Display Cluster (three 2ft x 2ft -> 20px x 20px cubes in L-arrangement) -->
+    <g id="cube-cluster">
+      <rect x="0" y="0" width="20" height="20" class="cube" />
+      <rect x="20" y="0" width="20" height="20" class="cube" />
+      <rect x="0" y="20" width="20" height="20" class="cube" />
+    </g>
+
+    <!-- Wooden Shelf Section (45" W x 17.5" D -> 37.5 px x 14.58 px) -->
+    <g id="wood-shelf-unit">
+      <rect x="0" y="0" width="37.5" height="14.58" class="wood-shelf" />
+      <line x1="0" y1="4.86" x2="37.5" y2="4.86" stroke="#8a725e" stroke-width="0.5" />
+      <line x1="0" y1="9.72" x2="37.5" y2="9.72" stroke="#8a725e" stroke-width="0.5" />
+    </g>
+
+    <!-- True-scale Uline H-1751-72 Rack unit for East wall (60" W x 24" D -> 20px x 50px) -->
+    <g id="rack-unit">
+      <rect x="0" y="0" width="20" height="50" class="shelf-rack" />
+      <line x1="0" y1="12.5" x2="20" y2="12.5" class="shelf-grid" />
+      <line x1="0" y1="25" x2="20" y2="25" class="shelf-grid" />
+      <line x1="0" y1="37.5" x2="20" y2="37.5" class="shelf-grid" />
+    </g>
+  </defs>
+
+  <!-- Title & Subtitle -->
+  <text x="400" y="36" class="title">Kittery</text>
+  <text x="400" y="55" class="subtitle">Store Fixtures &amp; Shelving Layout (Scale: 10 px = 1 ft | Width: ~53.25 ft | All Pallets, Tables &amp; Racks to Scale)</text>
+
+  <g transform="translate(110, 115)">
+    <!-- Outer Walls (North: 53.25 ft, East: 62.5 ft, South: 41.55 ft, SW: 16.5 ft, West: 50.7 ft) -->
+    <polygon points="0,0 532.5,0 532.5,625 117,625 0,507" class="wall" />
+
+    <!-- North Wall Doors & Access Areas -->
+    <g transform="translate(138, 0)">
+      <rect x="-1" y="-4" width="18" height="6" fill="#fff" stroke="#fff" />
+      <path d="M 0,0 A 16,16 0 0,1 16,-16" class="door-swing" />
+      <line x1="0" y1="0" x2="0" y2="-16" class="door-panel" />
+      <text x="8" y="24" class="door-label">Back</text>
+      <text x="8" y="33" class="door-label">Room</text>
+    </g>
+
+    <g transform="translate(380, 0)">
+      <rect x="-1" y="-4" width="18" height="6" fill="#fff" stroke="#fff" />
+      <path d="M 0,0 A 16,16 0 0,1 16,-16" class="door-swing" />
+      <line x1="0" y1="0" x2="0" y2="-16" class="door-panel" />
+      <text x="8" y="24" class="door-label">Receiving</text>
+      <text x="8" y="33" class="door-label">Area</text>
+    </g>
+
+    <!-- South Entrance -->
+    <g transform="translate(295, 625)">
+      <rect x="-3" y="-3" width="50" height="6" fill="#fff" stroke="#fff" />
+      <path d="M 1,0 A 21,21 0 0,1 -20,-21" class="door-swing" />
+      <line x1="1" y1="0" x2="-20" y2="0" class="door-panel" />
+      <path d="M 43,0 A 21,21 0 0,0 64,-21" class="door-swing" />
+      <line x1="43" y1="0" x2="64" y2="0" class="door-panel" />
+      <text x="22" y="-30" class="door-label" font-weight="bold">Entrance</text>
+    </g>
+
+    <!-- NORTH WALL FIXTURES -->
+    <rect x="5" y="4" width="128" height="15" class="fixture" />
+    <line x1="5" y1="9" x2="133" y2="9" stroke="#666" stroke-width="0.5" />
+    <line x1="5" y1="14" x2="133" y2="14" stroke="#666" stroke-width="0.5" />
+
+    <!-- 3 Identical Wooden Shelving Sections right of Receiving Area (each 45" W x 17.5" D -> 37.5 x 14.58 px) -->
+    <g id="ne-wood-shelving" transform="translate(400, 2)">
+      <use href="#wood-shelf-unit" x="0" y="0" />
+      <use href="#wood-shelf-unit" x="37.5" y="0" />
+      <use href="#wood-shelf-unit" x="75" y="0" />
+      <text x="56.25" y="25" class="label-xs">3 Wood Shelves (45&quot;×17.5&quot; ea)</text>
+    </g>
+
+    <!-- Cash Wrap -->
+    <g transform="translate(185, 10)">
+      <rect x="0" y="0" width="165" height="24" class="fixture" />
+      <text x="82.5" y="15" class="label" font-size="9.5">Cash Wrap</text>
+    </g>
+    <rect x="195" y="46" width="145" height="14" class="fixture" />
+
+    <!-- Upper Left Sale Tables: T11 (35"x62"), T10 (34"x60") -->
+    <g transform="translate(25, 48)">
+      <rect x="0" y="0" width="29.17" height="51.67" class="fixture" />
+      <text x="14.58" y="29" class="label-sm" transform="rotate(-90, 14.58, 25.83)">T11</text>
+    </g>
+    <g transform="translate(80, 48)">
+      <rect x="0" y="0" width="28.33" height="50" class="fixture" />
+      <text x="14.17" y="28" class="label-sm" transform="rotate(-90, 14.17, 25)">T10</text>
+    </g>
+    <text x="67" y="42" class="label-regular" font-size="7.5">Sale Tables</text>
+
+    <rect x="5" y="24" width="12" height="66" class="fixture" />
+    <line x1="11" y1="24" x2="11" y2="90" stroke="#888" stroke-width="0.5" />
+
+    <!-- WEST WALL FIXTURES: S4, S3, S2, WU, S1, W5, W4 -->
+    <g id="west-wall-units" transform="translate(1, 145)">
+      <g transform="translate(0, 0)"><rect x="0" y="0" width="14" height="42" class="fixture" /><text x="7" y="24" class="label-xs" transform="rotate(-90, 7, 24)">S4</text></g>
+      <g transform="translate(0, 52)"><rect x="0" y="0" width="14" height="42" class="fixture" /><text x="7" y="24" class="label-xs" transform="rotate(-90, 7, 24)">S3</text></g>
+      <g transform="translate(0, 104)"><rect x="0" y="0" width="14" height="42" class="fixture" /><text x="7" y="24" class="label-xs" transform="rotate(-90, 7, 24)">S2</text></g>
+      <g transform="translate(0, 156)"><rect x="0" y="0" width="14" height="22" class="fixture" /><text x="7" y="13" class="label-xs" transform="rotate(-90, 7, 13)">WU</text></g>
+      <g transform="translate(0, 188)"><rect x="0" y="0" width="14" height="24" class="fixture" /><text x="7" y="14" class="label-xs" transform="rotate(-90, 7, 14)">S1</text></g>
+      <g transform="translate(0, 222)"><rect x="0" y="0" width="14" height="42" class="fixture" /><text x="7" y="24" class="label-xs" transform="rotate(-90, 7, 24)">W5</text></g>
+      <g transform="translate(0, 274)"><rect x="0" y="0" width="14" height="45" class="fixture" /><text x="7" y="25" class="label-xs" transform="rotate(-90, 7, 25)">W4</text></g>
+    </g>
+
+    <!-- SOUTHWEST ANGLED WALL UNITS: W3, ZM, TM -->
+    <g id="sw-angled-units" transform="translate(0, 507) rotate(45.24)">
+      <g transform="translate(4, -12)"><rect x="0" y="0" width="46" height="11" class="fixture" /><text x="23" y="8" class="label-xs">W3</text></g>
+      <g transform="translate(58, -12)"><rect x="0" y="0" width="46" height="11" class="fixture" /><text x="23" y="8" class="label-xs">ZM</text></g>
+      <g transform="translate(112, -12)"><rect x="0" y="0" width="46" height="11" class="fixture" /><text x="23" y="8" class="label-xs">TM</text></g>
+    </g>
+
+    <!-- WEST COLUMN -->
+    <g transform="translate(165, 212)">
+      <rect x="0" y="0" width="16" height="16" class="column" />
+      <text x="8" y="-5" class="label-xs" font-weight="bold">Column</text>
+      <rect x="-1" y="16" width="18" height="26" class="fixture" />
+    </g>
+
+    <!-- EAST COLUMN (right edge x=445.5 is 6.5 ft from East shelving at x=510.5) -->
+    <g transform="translate(429.5, 212)">
+      <rect x="0" y="0" width="16" height="16" class="column" />
+      <text x="8" y="-5" class="label-xs" font-weight="bold">Column</text>
+    </g>
+    <line x1="445.5" y1="220" x2="510.5" y2="220" class="dim-line" />
+    <text x="478" y="215" class="dim-text-sm">6.5 ft</text>
+
+    <!-- 5 Pallets by East Column (2 to the left, 3 below) -->
+    <g transform="translate(353.5, 194)">
+      <use href="#pallet-unit" x="0" y="0" />
+      <use href="#pallet-unit" x="35.33" y="0" />
+    </g>
+    <g transform="translate(361.5, 242)">
+      <use href="#pallet-unit" x="0" y="0" />
+      <use href="#pallet-unit" x="35.33" y="0" />
+      <use href="#pallet-unit" x="70.66" y="0" />
+      <text x="52" y="51" class="label">5 Pallets</text>
+    </g>
+
+    <!-- PALLET STACKS (True Scale: 33.33px x 40px, 2px spacing) -->
+    <!-- Upper-Left 4 Pallets (2x2): 105" below T10, ~66" left of West Column -->
+    <g transform="translate(41.33, 185.5)">
+      <use href="#pallet-unit" x="0" y="0" />
+      <use href="#pallet-unit" x="35.33" y="0" />
+      <use href="#pallet-unit" x="0" y="42" />
+      <use href="#pallet-unit" x="35.33" y="42" />
+      <text x="34.33" y="93" class="label">4 Pallets</text>
+    </g>
+    <line x1="94" y1="98" x2="94" y2="185.5" class="dim-line" />
+    <text x="108" y="144" class="dim-text-sm">105&quot;</text>
+    <line x1="110" y1="220" x2="165" y2="220" class="dim-line" />
+    <text x="137.5" y="215" class="dim-text-sm">~66&quot;</text>
+
+    <!-- Upper-Right 4 Pallets (2x2): 46" from 11 racks (x=510.5), 70" from North wall -->
+    <g transform="translate(403.5, 58.33)">
+      <use href="#pallet-unit" x="0" y="0" />
+      <use href="#pallet-unit" x="35.33" y="0" />
+      <use href="#pallet-unit" x="0" y="42" />
+      <use href="#pallet-unit" x="35.33" y="42" />
+      <text x="34.33" y="93" class="label">4 Pallets</text>
+    </g>
+    <line x1="472.17" y1="99" x2="510.5" y2="99" class="dim-line" />
+    <text x="491.3" y="94" class="dim-text-sm">46&quot;</text>
+    <line x1="396" y1="0" x2="396" y2="58.33" class="dim-line" />
+    <text x="384" y="44" class="dim-text-sm">70&quot;</text>
+
+    <!-- Center-Left 6 Pallets (2x3): ~128" from West wall, 72" above T4 -->
+    <g transform="translate(106.67, 324.67)">
+      <use href="#pallet-unit" x="0" y="0" />
+      <use href="#pallet-unit" x="35.33" y="0" />
+      <use href="#pallet-unit" x="70.66" y="0" />
+      <use href="#pallet-unit" x="0" y="42" />
+      <use href="#pallet-unit" x="35.33" y="42" />
+      <use href="#pallet-unit" x="70.66" y="42" />
+      <text x="52" y="93" class="label">6 Pallets</text>
+    </g>
+    <line x1="0" y1="312" x2="106.67" y2="312" class="dim-line" />
+    <text x="53.3" y="307" class="dim-text-sm">~128&quot;</text>
+    <line x1="139.58" y1="406.67" x2="139.58" y2="466.67" class="dim-line" />
+    <text x="152" y="439" class="dim-text-sm">72&quot;</text>
+
+    <!-- Center-Right 6 Pallets (2x3, updated from 8): 77" right of T5, ~3 ft from East shelving -->
+    <g transform="translate(376.5, 305)">
+      <use href="#pallet-unit" x="0" y="0" />
+      <use href="#pallet-unit" x="35.33" y="0" />
+      <use href="#pallet-unit" x="70.66" y="0" />
+      <use href="#pallet-unit" x="0" y="42" />
+      <use href="#pallet-unit" x="35.33" y="42" />
+      <use href="#pallet-unit" x="70.66" y="42" />
+      <text x="52" y="93" class="label">6 Pallets</text>
+    </g>
+    <line x1="480.5" y1="346" x2="510.5" y2="346" class="dim-line" />
+    <text x="495.5" y="340" class="dim-text-sm">~3 ft</text>
+
+    <!-- CENTER TABLES: T6 & T5 (60" x 40"; 62" right of Left 6 Pallets, 77" left of Right 6 Pallets, 63" apart) -->
+    <g id="fixture-T6" data-story="Woodland Breakfast" data-tier="FQ" transform="translate(262.33, 230)">
+      <rect x="0" y="0" width="50" height="33.33" class="fixture" />
+      <text x="25" y="19.5" class="label-sm">T6</text>
+      <text x="25" y="-6" class="story-label">Woodland Breakfast</text>
+    </g>
+    <line x1="287.33" y1="263.33" x2="287.33" y2="315.83" class="dim-line" />
+    <text x="300" y="292" class="dim-text-sm">63&quot;</text>
+
+    <g id="fixture-T5" data-story="Christmas Market" data-tier="FQ" transform="translate(262.33, 315.83)">
+      <rect x="0" y="0" width="50" height="33.33" class="fixture" />
+      <text x="25" y="19.5" class="label-sm">T5</text>
+      <text x="25" y="44" class="story-label">Christmas Market</text>
+    </g>
+    <!-- 62" (6L -> T5) & 77" (T5 -> 6R) aisle callouts -->
+    <line x1="210.67" y1="335" x2="262.33" y2="335" class="dim-line" />
+    <text x="236.5" y="329" class="dim-text-sm">62&quot;</text>
+    <line x1="312.33" y1="335" x2="376.5" y2="335" class="dim-line" />
+    <text x="344.4" y="329" class="dim-text-sm">77&quot;</text>
+
+    <!-- CUBE CLUSTERS: C2 & C1 -->
+    <g id="fixture-C2" data-story="Reserve" data-tier="FQ" transform="translate(46.67, 440.84)">
+      <use href="#cube-cluster" x="0" y="0" />
+      <text x="10" y="13" class="label-sm">C2</text>
+      <text x="20" y="-6" class="story-label">Reserve</text>
+    </g>
+    <line x1="15" y1="455" x2="46.67" y2="455" class="dim-line" />
+    <text x="30.8" y="450" class="dim-text-sm">38&quot;</text>
+
+    <g id="fixture-C1" data-story="Christmas by the Sea" data-tier="FQ" transform="translate(185.83, 471.67)">
+      <use href="#cube-cluster" x="0" y="0" />
+      <text x="10" y="13" class="label-sm">C1</text>
+      <text x="20" y="51" class="story-label">Christmas</text>
+      <text x="20" y="60" class="story-label">by the Sea</text>
+    </g>
+    <line x1="154.17" y1="491.67" x2="185.83" y2="491.67" class="dim-line" />
+    <text x="170" y="486" class="dim-text-sm">38&quot;</text>
+
+    <!-- LOWER FLOOR TABLES -->
+    <g id="fixture-T4" data-story="Peppermint Treat Combo" data-tier="FQ" transform="translate(125, 466.67)">
+      <rect x="0" y="0" width="29.17" height="50" class="fixture" />
+      <text x="14.58" y="28" class="label-sm" transform="rotate(-90, 14.58, 25)">T4</text>
+      <text x="-5" y="29" class="story-label-end">Peppermint</text>
+      <text x="-5" y="38" class="story-label-end">Treat Combo</text>
+    </g>
+    <line x1="139.58" y1="516.67" x2="139.58" y2="562.50" class="dim-line" />
+    <text x="152" y="542" class="dim-text-sm">55&quot;</text>
+
+    <g id="fixture-T1" data-story="Holiday Packaging" data-tier="FQ" transform="translate(272.75, 435)">
+      <rect x="0" y="0" width="29.17" height="68.33" class="fixture" />
+      <text x="14.58" y="37" class="label-sm" transform="rotate(-90, 14.58, 34.17)">T1</text>
+      <text x="14.58" y="79" class="story-label">Holiday Packaging</text>
+    </g>
+
+    <g transform="translate(373.0, 445.83)">
+      <rect x="0" y="0" width="33.33" height="50" class="fixture" />
+      <text x="16.67" y="28" class="label-sm" transform="rotate(-90, 16.67, 25)">T7</text>
+    </g>
+    <line x1="406.33" y1="470.83" x2="442.17" y2="470.83" class="dim-line" />
+    <text x="424.25" y="465" class="dim-text-sm">43&quot;</text>
+
+    <g id="fixture-T8" data-story="Christmas Bouquet" data-tier="S" transform="translate(442.17, 445.83)">
+      <rect x="0" y="0" width="33.33" height="50" class="fixture" />
+      <text x="16.67" y="28" class="label-sm" transform="rotate(-90, 16.67, 25)">T8</text>
+      <text x="16.67" y="-14" class="story-sale">Christmas</text>
+      <text x="16.67" y="-5" class="story-sale">Bouquet</text>
+    </g>
+    <line x1="475.5" y1="470.83" x2="510.5" y2="470.83" class="dim-line" />
+    <text x="493" y="465" class="dim-text-sm">42&quot;</text>
+
+    <line x1="446" y1="495.83" x2="446" y2="541.67" class="dim-line" />
+    <text x="459" y="521" class="dim-text-sm">55&quot;</text>
+
+    <!-- TABLES NEAR SOUTH WALL -->
+    <g id="fixture-T3" data-story="SWK Gifts" data-tier="FQ" transform="translate(125, 562.50)">
+      <rect x="0" y="0" width="50" height="29.17" class="fixture" />
+      <text x="25" y="12" class="label-sm">T3</text>
+      <text x="25" y="22.5" class="story-label" font-size="6.8">SWK Gifts</text>
+    </g>
+    <line x1="150" y1="591.67" x2="150" y2="625" class="dim-line" />
+    <text x="163" y="611" class="dim-text-sm">40&quot;</text>
+
+    <g id="fixture-T2" data-story="Cheers to the Holidays" data-tier="FQ" transform="translate(195, 562.50)">
+      <rect x="0" y="0" width="50" height="29.17" class="fixture" />
+      <text x="25" y="17.5" class="label-sm">T2</text>
+      <text x="25" y="40" class="story-label">Cheers to</text>
+      <text x="25" y="49" class="story-label">the Holidays</text>
+    </g>
+
+    <g id="fixture-T9" data-story="Fall Harvest" data-tier="S" transform="translate(399.25, 541.67)">
+      <rect x="0" y="0" width="50" height="33.33" class="fixture" />
+      <text x="25" y="19.5" class="label-sm">T9</text>
+      <text x="-6" y="19.5" class="story-sale-end">Fall Harvest</text>
+    </g>
+    <line x1="424.25" y1="575" x2="424.25" y2="625" class="dim-line" />
+    <text x="437" y="603" class="dim-text-sm">5 ft</text>
+
+    <!-- EAST WALL SHELVING (11 Uline H-1751-72 Racks, 24" D x 60" W each -> 20px x 50px) -->
+    <g id="east-shelving-run" transform="translate(510.5, 50)">
+      <g transform="translate(0, 0)"><use href="#rack-unit" x="0" y="0" /><text x="10" y="27" class="label-sm" font-size="7.5">1</text></g>
+      <g transform="translate(0, 50)"><use href="#rack-unit" x="0" y="0" /><text x="10" y="27" class="label-sm" font-size="7.5">2</text></g>
+      <g transform="translate(0, 100)"><use href="#rack-unit" x="0" y="0" /><text x="10" y="27" class="label-sm" font-size="7.5">3</text></g>
+      <g transform="translate(0, 150)"><use href="#rack-unit" x="0" y="0" /><text x="10" y="27" class="label-sm" font-size="7.5">4</text></g>
+      <g transform="translate(0, 200)"><use href="#rack-unit" x="0" y="0" /><text x="10" y="27" class="label-sm" font-size="7.5">5</text></g>
+      <g transform="translate(0, 250)"><use href="#rack-unit" x="0" y="0" /><text x="10" y="27" class="label-sm" font-size="7.5">6</text></g>
+      <g transform="translate(0, 300)"><use href="#rack-unit" x="0" y="0" /><text x="10" y="27" class="label-sm" font-size="7.5">7</text></g>
+      <g transform="translate(0, 350)"><use href="#rack-unit" x="0" y="0" /><text x="10" y="27" class="label-sm" font-size="7.5">8</text></g>
+      <g transform="translate(0, 400)"><use href="#rack-unit" x="0" y="0" /><text x="10" y="27" class="label-sm" font-size="7.5">9</text></g>
+      <g transform="translate(0, 450)"><use href="#rack-unit" x="0" y="0" /><text x="10" y="27" class="label-sm" font-size="7.5">10</text></g>
+      <g transform="translate(0, 500)"><use href="#rack-unit" x="0" y="0" /><text x="10" y="27" class="label-sm" font-size="7.5">11</text></g>
+    </g>
+
+    <!-- East shelving run label -->
+    <text x="496" y="545" class="label" font-size="8.5" transform="rotate(-90, 496, 545)">11 Racks (Uline H-1751-72)</text>
+
+    <!-- OUTER DIMENSIONS -->
+    <line x1="0" y1="-25" x2="532.5" y2="-25" class="dim-line" />
+    <line x1="0" y1="-3" x2="0" y2="-30" class="dim-line-ext" />
+    <line x1="532.5" y1="-3" x2="532.5" y2="-30" class="dim-line-ext" />
+    <text x="266.25" y="-33" class="dim-text">~53.25 ft (639&quot;)</text>
+
+    <line x1="-25" y1="0" x2="-25" y2="507" class="dim-line" />
+    <line x1="-3" y1="0" x2="-30" y2="0" class="dim-line-ext" />
+    <line x1="-3" y1="507" x2="-30" y2="507" class="dim-line-ext" />
+    <text x="-34" y="253" class="dim-text" transform="rotate(-90, -34, 253)">~50.7 ft</text>
+
+    <g transform="translate(0, 507) rotate(45.24)">
+      <line x1="0" y1="32" x2="165" y2="32" class="dim-line" />
+      <line x1="0" y1="3" x2="0" y2="38" class="dim-line-ext" />
+      <line x1="165" y1="3" x2="165" y2="38" class="dim-line-ext" />
+      <text x="82.5" y="47" class="dim-text">~16.5 ft</text>
+    </g>
+
+    <line x1="117" y1="650" x2="532.5" y2="650" class="dim-line" />
+    <line x1="117" y1="628" x2="117" y2="658" class="dim-line-ext" />
+    <line x1="532.5" y1="628" x2="532.5" y2="658" class="dim-line-ext" />
+    <text x="324.75" y="664" class="dim-text">~41.55 ft</text>
+
+    <line x1="571.5" y1="0" x2="571.5" y2="625" class="dim-line" />
+    <line x1="535.5" y1="0" x2="578.5" y2="0" class="dim-line-ext" />
+    <line x1="535.5" y1="625" x2="578.5" y2="625" class="dim-line-ext" />
+    <text x="584.5" y="312" class="dim-text" transform="rotate(90, 584.5, 312)">~62.5 ft</text>
+
+    <line x1="544.5" y1="50" x2="544.5" y2="600" class="dim-line" />
+    <line x1="533.5" y1="50" x2="550.5" y2="50" class="dim-line-ext" />
+    <line x1="533.5" y1="600" x2="550.5" y2="600" class="dim-line-ext" />
+    <text x="551.5" y="325" class="dim-text-sm" transform="rotate(90, 551.5, 325)">11 Shelving Racks (~55 ft)</text>
+
+    <line x1="544.5" y1="0" x2="544.5" y2="50" class="dim-line" />
+    <text x="562.5" y="28" class="dim-text-sm">5 ft gap</text>
+
+    <line x1="544.5" y1="600" x2="544.5" y2="625" class="dim-line" />
+    <text x="562.5" y="615" class="dim-text-sm">~29 in space</text>
+  </g>
+  <!-- Compact Legend -->
+  <g transform="translate(115, 815)">
+    <rect x="0" y="-8" width="10" height="10" rx="2" fill="#1b4965" />
+    <text x="15" y="0" class="legend-text">First Quality (FQ) Story</text>
+    <rect x="148" y="-8" width="10" height="10" rx="2" fill="#8b2635" />
+    <text x="163" y="0" class="legend-text">Sale (S) Story</text>
+    <line x1="255" y1="-3" x2="282" y2="-3" stroke="#c2c2c2" stroke-width="1.2" />
+    <text x="289" y="0" class="legend-text" fill="#9e9e9e">Measurements (muted for reference)</text>
+  </g>
+</svg>
