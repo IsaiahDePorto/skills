@@ -119,7 +119,10 @@ Built by `kittery_pdf_builder.py` (v2.1) on US Letter (`8.5" × 11"`, `0.25"` ma
 
 ## 4. Delivery Calendar & Lead-Time Patterns
 
-- **Delivery Cadence (`request_date`):** **87.1%** of cartons arrive on **Tuesday or Friday** (`45` Fri, `41` Tue out of `101` delivery dates). **Holiday peak (late Nov – late Dec)** adds **Saturday, Monday, and Wednesday** deliveries.
+- **Delivery Cadence (`request_date`):** Historically **Tue/Fri** (`87.1%` in pre-Spring 2026 archives), expanding to **3 deliveries/week (adding Wednesday)** starting roughly in **Spring 2026** and running most of the year except the very beginning of the year when 3 deliveries/week aren't needed. **Holiday peak (late Nov – late Dec)** also adds **Saturday and Monday** deliveries.
+- **Data Completeness Cutoff (System & MCP):**
+  - **Before December 11, 2026:** Delivery data in the system and available via the MCP is decent but **not comprehensive**, and **excludes almost all Wednesday deliveries**. Do not treat pre-Dec-11 totals as complete weekly receiving volume.
+  - **December 11, 2026 and later:** All delivery data should be included, barring occasional misses that are difficult to prevent.
 - **Cartons per Delivery Date:** Range **`1–17`**, median **`8`** (`22%` of dates have `< 6` cartons, typically off-cycle or winter/early-spring drops).
 - **Lead Times (`request_date - order_date`):**
   - **Automated POS POs (`KIT` + 13d):** **1 day** (`92.6%`, Mon→Tue / Thu→Fri); **2 days** (`5.3%`, exclusively Sat→Mon peak runs skipping Sunday); **4 days** (`1.6%`, exclusively Fri→Tue runs ahead of Monday US holidays like Labor Day & Columbus Day).

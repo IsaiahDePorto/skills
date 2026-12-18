@@ -44,7 +44,8 @@ Apply across **every** extraction, validation, or analysis task:
    - `Carton No.`, `PO`, `SO`, `Ship Via`, and dates appear **only on Page 1**. Continuation pages (`Page X of N`, `X > 1`) omit all shipment metadata and inherit the active `Carton No.` until the next `Page 1 of M`.
    - Trailing blank continuation pages (header only, zero rows) are valid — skip them without failing validation.
 3. **Delivery Date = `Request Shipping Date` (`header.request_date`):**
-   - Never anchor dates to the filename or `order_date`. Typical cadence is **Tue/Fri** (plus Mon/Wed/Sat during Nov–Dec holiday peak); `1–17` cartons/day (median `8`).
+   - Never anchor dates to the filename or `order_date`. Typical cadence is **Tue/Fri** (plus **Wednesday** deliveries starting ~Spring 2026 for most of the year except the very beginning of the year when 3 deliveries/week aren't needed, and Mon/Sat during Nov–Dec holiday peak); `1–17` cartons/day (median `8`).
+   - **Data Completeness (System & MCP):** Delivery data prior to **December 11, 2026** is decent but **not comprehensive** and **excludes almost all Wednesday deliveries**. From **December 11, 2026 onward**, all delivery data should be included (barring occasional hard-to-prevent misses).
 4. **Original Capture vs. Deduplication:**
    - Original PDF batches occasionally repeat identical carton slips (and once a verbatim `MASTER` summary slip). Capture all occurrences verbatim during extraction; deduplicate only in a dedicated downstream step by `(carton, row_fingerprint)` — never by date or filename.
 5. **Blank `RPRO No` Is Valid; When Present, It Is 1–5 Digits & 1:1 with `ITEM NO.`:**
@@ -94,6 +95,7 @@ Apply across **every** extraction, validation, or analysis task:
 - **`SND*`** = Co-packer, overseas, packaging, or seasonal seconds (`3001` TF, `801`/`802`/`838` MDW, `5625`/`6501` SWH, `3760`/`3761` UA, `1915`/`5411` Gifts, `1012` Reserve/Farmhouse); can be any food or home-keeping item (non-MDW hard goods are virtually never `IMP`/`SND`).
 - **`KITSSL*`** = Short-shelf-life clearance driven by ERP `SL` (`360–540d`: `5511` pancakes `480d`, `1411`/`1311`/`2518` sauces `540d`, `5530`/`5531` crackers `360d`; store flags stock within `~3–4` months of expiration).
 - **POS Barcode Marking (`Redline` vs. `Blackline`):** **`Redline`** (red marker across barcode) marks `SSL` items without a fitting sale SKU so cashiers check the single-page **Cheat Sheet** under each register (keyed by `RPRO`); regular-date units of the same SKU have no mark. **`Blackline`** (black marker across barcode) disables the original barcode on `IMP`/`SND` items so cashiers scan the applied **printed Retail Pro tag** (`RPRO` + price). See [references/store-floor-merchandising-and-pos.md](references/store-floor-merchandising-and-pos.md).
+- **Sales Data Scope & FQ vs. SSL Aggregation:** Store sales reports (e.g., `2026 Holiday (1).xlsx`) **only include seasonal story items**, excluding most rack merchandise, the Full Price wall, and floor pallets. Furthermore, because `SSL` units without a dedicated sale SKU ring under the **same `ITEM NO.` and `RPRO`** as `FQ` units (via manual register price override), **the sales data does NOT distinguish between FQ and SSL units of the same SKU** — both are combined into a single row's unit and net-sales totals.
 
 ### 3.3. High-Level SKU Map
 - **`10xxxx`–`38xxxx`:** SWK Core Pantry (`10`–`26`), Tillen Farms (`30`), Napa Valley (`31`), Montebello (`32`/`34`/`35`), Urban Accents (`37`), Vermont Coffee (`38`). **Digits 3–4 encode jar size or sub-line** (e.g., `1004`=4oz, `1311`/`1411`=11 fl oz, `1724`=24 fl oz, `3719`=UA gifts, `3755`=UA shippers).
@@ -110,6 +112,7 @@ Apply across **every** extraction, validation, or analysis task:
   - **Raw Unresized Master Bypass:** Drop `/dw/image/v2/BGFW_PRD` and `dw...` (`https://www.stonewallkitchen.com/on/demandware.static/-/Sites-swk-catalog/default/images/<FILE>.jpg`) to fetch the original unresized master (`500×500` to `2400×2400`) with EXIF/IPTC/XMP metadata intact.
   - **Subfolder Split:** Most SKUs sit at `/images/<SKU>.jpg`; legacy/core MDW items may sit at case-sensitive `/images/MDW/<SKU>.jpg`.
 - **Shopify Mirror (`store.stonewallkitchen.com`):** `/products.json?limit=250&page=N` and `/search/suggest.json?q=<SKU>&resources[type]=product` expose structured JSON metadata (`vendor`, `product_type`, `price`, `grams`, `tags`) and CDN filenames (`cdn.shopify.com/s/files/1/0832/8475/4678/files/...`).
+- **Programmatic FQ Price Lookup:** For active First Quality website items, fetch `https://store.stonewallkitchen.com/products.json?limit=250&page=1..N` (~5 pages for ~1,109 items) and match `variants[].sku` to read `price` and `compare_at_price` (or `suggest.json` → `/products/<handle>.json` for single SKUs; fallback: `https://www.stonewallkitchen.com/<SKU>.html` → JSON-LD `offers.price`). See [references/image-urls-and-catalog-apis.md](references/image-urls-and-catalog-apis.md).
 
 ---
 

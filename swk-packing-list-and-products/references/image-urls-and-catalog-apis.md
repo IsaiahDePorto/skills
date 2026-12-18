@@ -111,6 +111,21 @@ SWK operates a parallel Shopify storefront (`cdn.shopify.com/s/files/1/0832/8475
 - **Filename Inheritance:** Roughly ~80% of Shopify images preserve exact SFCC filenames (`801008.jpg`, `130808_ALT.jpg`, `370202_alt1.jpg`, `4120006silo.jpg`), while newer uploads append Shopify UUIDs (e.g., `551109_9559ee25-dfd5-41d0-95ea-4627e6b4c5c4.jpg`).
 - **Rich Metadata Exposed:** `vendor`, hierarchical `product_type` (e.g., `Stonewall Kitchen > Kitchen & Home > Kitchen Linens`), `variants[].price`, `variants[].compare_at_price`, shipping weight (`variants[].grams`), `tags` (including supply-chain origin like `'Origin: India'` and `'has-sale-price'`), `published_at`, `updated_at`, and `images[]` dimensions (`width`, `height`).
 
+### 4.1.1. Programmatic First Quality (FQ) Price Lookup
+To pull current online retail prices for First Quality (`FQ`) products on the SWK website without authentication:
+1. **Bulk / Full-Catalog Lookup (Preferred — Shopify JSON):**
+   - Fetch `https://store.stonewallkitchen.com/products.json?limit=250&page=1..N` (stop when `products` is empty; ~5 pages cover all ~1,109 active products).
+   - Match **`variants[].sku`** exactly against the normalized retail `ITEM NO.`:
+     - `variants[].price`: current online retail price (string, e.g., `"8.95"`).
+     - `variants[].compare_at_price`: original MSRP when the item is discounted online (or `null` when at full price).
+2. **Single-SKU Lookup (Shopify Predictive Search + Product JSON):**
+   - Query `https://store.stonewallkitchen.com/search/suggest.json?q=<SKU>&resources[type]=product`, extract `handle`, then fetch `https://store.stonewallkitchen.com/products/<handle>.json` and verify `variants[].sku == <SKU>` (required because `suggest.json` is predictive text search and can return multiple hits).
+3. **SFCC Fallback (`www.stonewallkitchen.com/<SKU>.html` JSON-LD):**
+   - If a SKU is missing from Shopify, request `https://www.stonewallkitchen.com/<SKU>.html` (follows `301` redirect to the canonical SEO product page) and parse `<script type="application/ld+json">` → `offers.price` (plus `offers.priceCurrency` and `offers.availability`).
+4. **Coverage & Normalization:**
+   - Only **active FQ e-commerce items** appear on `store.stonewallkitchen.com` / `www.stonewallkitchen.com`. Store-only third-party `60xxxx`/`61xxxx` buys, supplies (`PK*`/`SGM*`), and discontinued SKUs return `404` / no match.
+   - To look up the FQ "compare at" MSRP for an off-price SKU, normalize first (`IMP101305` → `101305`, `49260187` → `4260187`).
+
 ### 4.2. Embedded Binary Metadata (Raw Static vs. DIS)
 - **DIS (`/dw/image/v2/BGFW_PRD/...`) strips all EXIF, IPTC, XMP, and ICC data**, returning a minimal JFIF image.
 - **Raw Static (`/on/demandware.static/-/Sites-swk-catalog/default/images/...`) preserves studio & DAM metadata** on many assets (especially hard goods and legacy files):

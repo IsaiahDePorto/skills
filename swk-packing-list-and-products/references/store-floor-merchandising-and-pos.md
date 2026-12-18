@@ -22,6 +22,10 @@ Operational reference for **Kittery Store (`000004` / `KIT`)** floor displays, s
     - `SWK Item #` (`ITEM NO.`) | `Item` (Description) | `Retail Pro` (`RPRO`) | `Retail` (Price)
   - Customer-facing framed signs on the table/cube display the story name and item/price list (often alongside smaller sub-signs such as *Tea Towels*).
 
+### 2.1. Sales Data Scope & FQ vs. SSL Aggregation
+- **Stories-Only Coverage:** The store sales reports (e.g., `2026 Holiday (1).xlsx`) **only track items featured in seasonal stories**, which **excludes most items on the black racks, the Full Price wall, and floor pallets** (e.g., `0` `IMP*`/`SND*` SKUs in the 2026 Holiday workbook). Never treat story sales totals as total store sales.
+- **No FQ vs. SSL Distinction for Shared SKUs:** In the sales workbooks, every SKU appears at most once (`Item` / `Rpro No` are 1:1, with `zcombined,quantity` and `zcombined,netsales` aggregated per SKU). Because **SSL** items without a dedicated sale SKU share the **exact same `Item` and `Rpro No`** as **First Quality (`FQ`)** units (differentiated only physically by a `Redline` across the barcode for manual Cheat Sheet price overrides at the register), **the sales data does NOT distinguish between FQ and SSL units of the same SKU** — both are combined into the same row's unit and net-sales totals.
+
 ---
 
 ## 3. Register Cheat Sheet & Barcode Marking (`Redline` vs. `Blackline`)
