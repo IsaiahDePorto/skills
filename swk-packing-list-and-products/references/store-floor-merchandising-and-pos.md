@@ -46,6 +46,15 @@ Because the same base SKU can exist on the floor at both full price and discount
 ### 3.2. SSL Escalation Threshold
 - SSL pricing is set case-by-case by store/company management based on **exact expiration date** and **on-hand quantity**. As a floor rule of thumb, staff flag items expiring within the next **3–4 months** when stock levels are high.
 
+### 3.3. Price-Ending Markdown Encoding (Last Cent Digit)
+SWK retail prices directly encode whether an item is full price or on sale, and how many times it has been marked down, via the **second digit after the decimal point** (the pennies / ones-of-cents digit; the first digit after the decimal has no special meaning):
+- **Ends in `0` or `5`** (e.g., `$15.50`, `$19.00`, `$12.95`, `$8.95`): **Full Price** (virtually always; exceptions are rare enough to ignore).
+- **Ends in anything other than `0` or `5`:** **Sale / Marked-Down item**, stepping down by 1 cent per markdown starting at `9` (even when starting from a `.x5` full price like `$8.95`, the first markdown moves to a `.x9` ending):
+  - **`9`** (e.g., `$6.49`, `$11.99`) → **1st markdown**
+  - **`8`** (e.g., `$4.98`) → **2nd markdown**
+  - **`7`** (e.g., `$3.97`) → **3rd markdown** *(uncommon to go past `7`)*
+  - **`6`** (e.g., `$2.96`) → **4th markdown** *(rare; going past `6` virtually never happens)*
+
 ---
 
 ## 4. Floor Pallets & Mandatory Pallet Signage
